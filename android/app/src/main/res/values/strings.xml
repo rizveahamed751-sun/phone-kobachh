@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ফোন কবচ</string>
+    <string name="no_app">এই কাজের জন্য ফোনে কোনো অ্যাপ পাওয়া যায়নি</string>
+    <string name="share_title">পাঠান</string>
+</resources>

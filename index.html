@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ফোন কবচ</title>
+<meta name="theme-color" content="#7b5cff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="ফোন হারালে বা ছিনতাই হলে কী করবেন — ধাপে ধাপে, বাংলায়।">
+<style>
+@font-face{font-family:'Hind Siliguri';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/hind-siliguri-bengali-400-normal.woff2) format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:'Hind Siliguri';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/hind-siliguri-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Hind Siliguri';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/hind-siliguri-bengali-500-normal.woff2) format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:'Hind Siliguri';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/hind-siliguri-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Hind Siliguri';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/hind-siliguri-bengali-600-normal.woff2) format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:'Hind Siliguri';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/hind-siliguri-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Hind Siliguri';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/hind-siliguri-bengali-700-normal.woff2) format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:'Hind Siliguri';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/hind-siliguri-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/poppins-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/poppins-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/poppins-latin-700-normal.woff2) format('woff2')}
+
+/* VOICE: soft, friendly, calm — the reference language-learning app, applied to a lost phone.
+   IDEA: lavender room with glowing blobs; white rounded cards with pastel icons in progress rings; one big gradient headline.
+   PICTURE: home = 2×2 lesson-style cards; each step = a big glowing circle with the step's icon, like the "Conversation" screen.
+   COLOUR and TYPE: violet #7b5cff → lilac #b18cff, pink glow, navy ink; Poppins for Latin, Hind Siliguri for Bangla.
+   LAYOUT: square icon buttons top, thin progress line, centred title, gradient pill at bottom with a purple text link under it. */
+:root{color-scheme:light;
+--bg:#f4f1ff;--surface:#ffffff;--ink:#2a2257;--mute:#5f5a84;--line:#ebe7fb;--soft:#f6f4ff;
+--brand:#7b5cff;--brand2:#b18cff;--brandsoft:#efeaff;--pink:#e98bf5;--red:#ef4a67;--ok:#22a861;--oksoft:#e8f8ef;
+--shadow:0 12px 32px rgba(123,92,255,.12);--shadow2:0 6px 16px rgba(123,92,255,.10)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.6 "Poppins","Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip}
+:lang(bn) body,html:lang(bn) body{font-family:"Hind Siliguri","Poppins","Noto Sans Bengali",system-ui,sans-serif}
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(160deg,#f7f5ff 0%,#efeaff 55%,#f5efff 100%)}
+.bgfx i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+.bgfx i:nth-child(1){width:340px;height:340px;background:#cbb8ff;top:-120px;right:-110px}
+.bgfx i:nth-child(2){width:300px;height:300px;background:#f2c6fb;bottom:-120px;left:-120px}
+.bgfx i:nth-child(3){width:220px;height:220px;background:#dcd2ff;top:40%;left:55%}
+header{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:10px;max-width:480px;margin:0 auto;padding:16px 20px 6px}
+.iconbtn,.lang{width:50px;height:50px;border-radius:16px;border:0;background:rgba(255,255,255,.85);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow2);font-family:"Poppins",sans-serif;font-weight:600;font-size:14px;padding:0}
+.iconbtn svg{width:22px;height:22px}
+.lang.round{border-radius:50%;background:linear-gradient(140deg,#fff,#efeaff);color:var(--brand);box-shadow:0 0 0 3px #fff,var(--shadow2)}
+#hdrTitle{text-align:center;font-weight:600;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{max-width:480px;margin:0 auto;padding:10px 20px 180px}
+main.home{padding-bottom:150px}
+h1{font-size:46px;line-height:1.08;font-weight:700;margin:2px 0 12px;letter-spacing:-.5px;background:linear-gradient(100deg,#7b5cff 0%,#9d7bff 45%,#c9a8ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:26px;line-height:1.25;margin:4px 0 10px;font-weight:700;text-wrap:balance}
+p{margin:0 0 14px}
+.mute{color:var(--mute);font-size:16px}
+.small{font-size:15px;color:var(--mute)}
+.greet{font-size:22px;font-weight:600;margin:14px 0 0}
+.sechead{display:flex;align-items:center;justify-content:space-between;margin:20px 0 12px}
+.sechead b{font-size:19px;font-weight:700;color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:12px 24px;border-radius:999px;border:0;background:var(--surface);color:var(--ink);font-weight:600;font-size:18px;line-height:1.25;font-family:inherit;text-align:center;text-decoration:none;cursor:pointer;margin:0 0 12px;box-shadow:var(--shadow2)}
+.btn.red{background:linear-gradient(90deg,#7b5cff,#a17dff);color:#fff;box-shadow:0 12px 26px rgba(123,92,255,.35)}
+.btn.plain{background:var(--soft);box-shadow:none;font-size:17px;min-height:52px}
+.btn.inline{width:auto;min-width:108px;margin:0;min-height:46px;font-size:16px}
+.btn:focus-visible,.choice:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.lang:focus-visible,.iconbtn:focus-visible,.tlcard:focus-visible,.gcard:focus-visible,.linkrow:focus-visible,.tab:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 16px}
+.gcard{background:var(--surface);border:0;border-radius:26px;padding:20px 16px 16px;text-align:start;color:var(--ink);font-family:inherit;cursor:pointer;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;min-height:186px}
+.gcard b{font-size:17px;font-weight:600;line-height:1.3}
+.gcard .small{margin-top:-6px}
+.ic{position:relative;width:80px;height:80px;flex:none}
+.ic>svg.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ic .core{position:absolute;inset:12px;border-radius:50%;display:grid;place-items:center;color:#fff;
+ background:radial-gradient(circle at 32% 28%,#d9c9ff 0%,#a688ff 38%,#7b5cff 75%);box-shadow:0 10px 18px rgba(123,92,255,.35),inset 0 -4px 8px rgba(80,50,200,.25),inset 0 4px 8px rgba(255,255,255,.45)}
+.ic.pink .core{background:radial-gradient(circle at 32% 28%,#ffd6fb 0%,#f09cf6 40%,#c86cf0 78%);box-shadow:0 10px 18px rgba(200,108,240,.32),inset 0 -4px 8px rgba(150,40,180,.2),inset 0 4px 8px rgba(255,255,255,.5)}
+.ic .core svg{width:26px;height:26px;filter:drop-shadow(0 2px 2px rgba(60,30,160,.25))}
+.prog{margin:4px 0 14px}
+.prog small{display:block;font-size:15px;font-weight:600;color:var(--mute);margin:0 0 8px;font-family:"Poppins","Hind Siliguri",sans-serif}
+.prog .track{height:5px;border-radius:3px;background:#e4defc;position:relative}
+.prog .fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#7b5cff,#a17dff)}
+.prog .fill::after{content:"";position:absolute;right:-6px;top:-4px;width:13px;height:13px;border-radius:50%;background:#7b5cff;box-shadow:0 0 0 4px rgba(123,92,255,.18)}
+.hero{position:relative;width:120px;height:120px;margin:4px auto 10px;display:grid;place-items:center}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(123,92,255,.12)}
+.hero::before{inset:-18px}.hero::after{inset:-38px;border-color:rgba(123,92,255,.07)}
+.hero .disc{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff 0%,#f7f4ff 60%,#ece6ff 100%);box-shadow:0 18px 40px rgba(123,92,255,.22),inset 0 -6px 14px rgba(123,92,255,.08);display:grid;place-items:center;color:var(--brand)}
+.hero .disc svg{width:44px;height:44px;filter:drop-shadow(0 6px 8px rgba(123,92,255,.35))}
+.hero .badge{position:absolute;right:0;bottom:4px;width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,#7b5cff,#a17dff);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;box-shadow:0 0 0 4px #fff,0 6px 14px rgba(123,92,255,.35)}
+.center{text-align:center}
+.card,.part{background:var(--surface);border-radius:24px;padding:18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.callrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding:14px 0 4px;margin:0}
+.part .callrow:first-of-type{margin-top:4px}
+.callrow b{display:block;font-size:16px;font-weight:600}
+.num{font-size:26px;font-weight:700;letter-spacing:.5px;white-space:nowrap;line-height:1.2;color:var(--brand);font-family:"Poppins",sans-serif}
+.part>.lbl{display:inline-block;font-size:14px;font-weight:600;color:var(--brand);background:var(--brandsoft);border-radius:999px;padding:3px 12px;margin:0 0 8px}
+.part .btn{box-shadow:none;background:var(--soft)}
+.part .btn.red{background:linear-gradient(90deg,#7b5cff,#a17dff);color:#fff}
+.have{color:var(--ok);font-weight:600}
+.when{display:inline-block;font-size:15px;font-weight:600;color:var(--brand);background:#fff;border-radius:999px;padding:4px 14px;margin:0 0 8px;box-shadow:var(--shadow2)}
+.when.now{color:#fff;background:var(--red)}
+.say{background:var(--brandsoft);border-radius:16px;padding:12px 14px;margin:6px 0 14px;font-size:16px}
+label{display:block;font-weight:600;margin:14px 0 6px;font-size:16px}
+input,select,textarea{width:100%;font-size:17px;line-height:1.4;font-family:inherit;padding:12px 18px;border:1.5px solid transparent;border-radius:18px;background:#fff;color:var(--ink);min-height:56px;box-shadow:var(--shadow2)}
+input:focus,select:focus,textarea:focus{border-color:#cbbcff}
+input::placeholder,textarea::placeholder{color:#8c87ab}
+.tip{border-radius:18px;padding:14px 16px;margin:0 0 14px;font-size:17px;line-height:1.55;background:#fff;box-shadow:var(--shadow2);border-left:0}
+.tip.danger{background:#fff0f3;color:#8a1630}
+.tip b{font-weight:700}
+textarea{min-height:120px;resize:vertical}
+.hint{font-size:15px;color:var(--mute);margin:6px 0 0}
+.warn{font-size:15px;color:var(--red);margin:6px 0 0}
+.row2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
+.choices{display:grid;gap:14px;margin:8px 0 14px}
+.choices.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choice{display:flex;align-items:center;gap:14px;min-height:60px;padding:12px 18px;border:2px solid transparent;border-radius:22px;background:#fff;color:var(--ink);font-weight:600;font-size:17px;line-height:1.3;font-family:inherit;cursor:pointer;text-align:start;width:100%;box-shadow:var(--shadow2)}
+.card .choice{background:var(--soft);box-shadow:none}
+.choice[aria-pressed=true]{border-color:#a68bff;background:#f6f2ff}
+.choice.big{min-height:96px;font-size:19px;padding:16px 18px;border-radius:26px;box-shadow:var(--shadow)}
+.choice.big .ic{width:62px;height:62px}.choice.big .ic .core{inset:0}.choice.big .ic .core svg{width:26px;height:26px}
+.box{width:26px;height:26px;border:2px solid #c9bcff;border-radius:8px;flex:none;display:grid;place-items:center}
+.choice[aria-pressed=true] .box{background:var(--brand);border-color:var(--brand)}
+.choice[aria-pressed=true] .box::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:16px 20px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(244,241,255,1) 72%,rgba(244,241,255,0))}
+.bar .in{max-width:440px;margin:0 auto}
+.bar .btn{margin:0 0 2px;min-height:60px}
+.linkrow{display:block;text-align:center;color:var(--brand);font-weight:600;font-size:16px;padding:12px;background:none;border:0;width:100%;font-family:inherit;cursor:pointer;min-height:48px}
+pre.out{white-space:pre-wrap;font-size:15px;line-height:1.65;font-family:inherit;background:var(--soft);border-radius:16px;padding:14px;margin:0 0 12px;overflow-wrap:anywhere}
+.do{font-size:18px;line-height:1.6;margin:0 0 6px}
+ul.keep{list-style:none;padding:0;margin:0}
+ul.keep li{padding:8px 0;border-bottom:1px solid var(--line);font-size:17px}ul.keep li:last-child{border:0}
+details{margin:0 0 14px}summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center}
+details.why{background:#fff;border-radius:22px;padding:4px 18px;box-shadow:var(--shadow2)}
+details.why p{margin:0 0 12px;font-size:16px}details.why summary{color:var(--brand)}
+.tl{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;margin:0 0 16px}
+.tltime{font-size:14px;font-weight:600;color:var(--mute);padding-top:17px;text-align:end;line-height:1.25}
+.tlcard{display:block;width:100%;text-align:start;border:0;border-radius:20px;padding:14px 16px;font-family:inherit;font-size:inherit;cursor:pointer;background:#fff;color:var(--ink);box-shadow:var(--shadow2)}
+.tlcard b{display:block;font-size:16px;font-weight:600;line-height:1.3}
+.tlcard span{font-size:14px;color:var(--mute)}
+.tlcard.done b::before{content:"✓ ";color:var(--ok)}
+.tlcard.next{background:linear-gradient(90deg,#7b5cff,#a17dff);color:#fff;box-shadow:0 10px 22px rgba(123,92,255,.3)}.tlcard.next span{color:rgba(255,255,255,.85)}
+.panel .sub{color:var(--mute);font-size:16px;margin:0 0 6px}
+.hello{font-size:26px;font-weight:700;margin:0 0 4px}
+.ok-box{background:var(--oksoft);border-radius:16px;padding:12px 14px;margin:0 0 14px;color:var(--ok);font-weight:600}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(440px,calc(100% - 40px));background:#fff;border-radius:24px;box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr);padding:8px}
+.tab{border:0;background:none;color:#6f6a94;display:grid;place-items:center;gap:2px;padding:6px 0;font-family:inherit;font-size:12px;cursor:pointer;border-radius:16px;min-height:56px;font-size:13px;font-weight:600}
+.tab svg{width:24px;height:24px}.tab.on{color:var(--brand)}
+.toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+a{color:inherit}
+[tabindex="-1"]:focus{outline:none}
+#upin,#epin{font-size:28px;letter-spacing:8px;text-align:center;margin:0 0 12px}
+body.big main{zoom:1.15}
+.textsize{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border-radius:20px;padding:10px 12px 10px 18px;margin:4px 0 16px;box-shadow:var(--shadow2);font-weight:600;font-size:16px}
+.seg{display:flex;background:var(--soft);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;border-radius:999px;min-width:58px;min-height:42px;font-family:inherit;font-weight:700;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:linear-gradient(90deg,#7b5cff,#a17dff);color:#fff}
+.seg button:first-child{font-size:15px}.seg button:last-child{font-size:20px}
+.info{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.info:first-of-type{border-top:0;padding-top:4px}
+.info small{display:block;font-size:14px;color:var(--mute);font-weight:500}
+.info b{display:block;font-size:18px;font-weight:600;overflow-wrap:anywhere}
+.info .btn.inline{min-width:84px;background:var(--soft);box-shadow:none;font-size:15px;min-height:42px}
+.empty{color:#9a95b8;font-weight:500}
+.showpin{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-weight:600;font-size:16px;color:var(--brand);background:none;border:0;padding:6px 0;font-family:inherit;cursor:pointer;min-height:44px}
+.ok{font-size:15px;color:var(--ok);margin:6px 0 0;font-weight:600}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:380px){h1{font-size:38px}.num{font-size:22px}.row2{grid-template-columns:1fr}.gcard{min-height:170px;padding:16px 14px}.ic{width:70px;height:70px}.tl{grid-template-columns:48px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
+<header>
+  <button class="iconbtn" id="home" aria-label="Home"></button>
+  <span id="hdrTitle"></span>
+  <button class="lang" id="lang">English</button>
+</header>
+<main id="app" aria-live="polite"></main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* =====================================================================
+   SOURCES — every number and procedure in this app comes from here.
+   d = date we last opened the source. Re-check before each release.
+   ===================================================================== */
+const SRC = {
+  bkash:   {t:'bKash — Security Tips (official)', u:'https://www.bkash.com/en/page/security-tips', d:'2026-12-01'},
+  bkashTr: {t:'bKash — Money transfer from inaccessible account (official)', u:'https://www.bkash.com/en/customer-service/category/account-management/money-transfer-from-inaccessible-account', d:'2026-12-01'},
+  nagad:   {t:'Nagad helpline 16167 / 09609616167 — reported by TBS; not shown on nagad.com.bd when checked', u:'https://www.tbsnews.net/node/272182', d:'2026-12-01'},
+  dbbl:    {t:'Dutch-Bangla Bank (Rocket) FAQ — 24-hour Call Center 16216 (official)', u:'https://www.dutchbanglabank.com/help-desk/faq.html', d:'2026-12-01'},
+  op121:   {t:'Robi/Airtel NEIR page — operators\' Customer Care 121, BTRC Helpdesk 100 (official)', u:'https://bd.airtel.com/en/about-us/media-center/national-equipment-identity-register-neir', d:'2026-12-01'},
+  simRep:  {t:'BTRC rule: SIM replacement only at the operator\'s own sales centre (Daily Star)', u:'https://www.thedailystar.net/node/2166391', d:'2026-12-01'},
+  simBio:  {t:'Skitto (Grameenphone) — replacement SIM needs NID photocopy and fingerprints (official)', u:'https://www.skitto.com/faq/categories/405-lost-sim', d:'2026-12-01'},
+  simGD:   {t:'Robi/Airtel subscription terms — GD copy recommended if SIM is lost (official)', u:'https://bd.airtel.com/en/personal/terms-and-conditions-for-mobile-subscription', d:'2026-12-01'},
+  gFind:   {t:'Google — Find, secure, or erase a lost Android device (official)', u:'https://support.google.com/android/answer/6160491', d:'2026-12-01'},
+  gReady:  {t:'Google — Be ready to find a lost Android device (official)', u:'https://support.google.com/android/answer/3265955', d:'2026-12-01'},
+  gDev:    {t:'Google — See devices with account access / sign out (official)', u:'https://support.google.com/accounts/answer/3067630', d:'2026-12-01'},
+  aStolen: {t:'Apple — If your iPhone or iPad was stolen (official)', u:'https://support.apple.com/120837', d:'2026-12-01'},
+  wa:      {t:'WhatsApp lost/stolen email — WhatsApp Help Center, as reported by UAE TDRA (Gulf News)', u:'https://gulfnews.com/living-in-uae/telephone-internet/what-to-do-if-your-whatsapp-account-gets-hacked-uae-telecom-authority-shares-steps-to-follow-1.1696344392181', d:'2026-12-01'},
+  gd:      {t:'Bangladesh Police Online GD — needs NID, active mobile number, live photo (Jago News)', u:'https://www.jagonews24.com/en/feature/news/95632', d:'2026-12-01'},
+  gdImei:  {t:'12 APBn: mention IMEI in the GD (Dhaka Tribune)', u:'https://www.dhakatribune.com/bangladesh/419999/12-apbn-recovers-3-165-lost-stolen-phones-in-22', d:'2026-12-01'},
+  e999:    {t:'999 — national emergency helpline for police, fire service and ambulance (Daily Star)', u:'https://www.thedailystar.net/node/2997171', d:'2026-12-01'},
+  fraud:   {t:'bKash — fake calls asking for PIN or code are scams (official)', u:'https://www.bkash.com/en/help/avoid-fraud', d:'2026-12-01'},
+  neir:    {t:'NEIR FAQ: lost-handset option "currently not available" (official, Robi/Airtel)', u:'https://bd.airtel.com/en/about-us/media-center/national-equipment-identity-register-neir', d:'2026-12-01'}
+};
+const MFS = [
+  {id:'bkash', bn:'বিকাশ', en:'bKash', num:'16247'},
+  {id:'nagad', bn:'নগদ', en:'Nagad', num:'16167'},
+  {id:'rocket', bn:'রকেট', en:'Rocket', num:'16216'}
+];
+const OPS = [
+  {id:'gp', bn:'গ্রামীণফোন', en:'Grameenphone'},{id:'robi', bn:'রবি', en:'Robi'},{id:'airtel', bn:'এয়ারটেল', en:'Airtel'},
+  {id:'bl', bn:'বাংলালিংক', en:'Banglalink'},{id:'tt', bn:'টেলিটক', en:'Teletalk'}
+];
+
+/* ===================== helpers ===================== */
+const store={get(k,d){try{const v=localStorage.getItem('pk3_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('pk3_'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('pk3_'+k)}catch(e){}}};
+let lang=store.get('lang','bn');
+const L=()=>lang==='bn';
+const h=(bn,en)=>L()?bn:en;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bnNum=n=>L()?String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):String(n);
+const opName=id=>{const o=OPS.find(x=>x.id===id);return o?h(o.bn,o.en):''};
+const digits=s=>String(s||'').replace(/\D/g,'');
+const app=document.getElementById('app');
+function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2000)}
+const NATIVE=window.PKNative||null;
+const canShare=()=>!!((NATIVE&&NATIVE.share)||navigator.share);
+function shareText(txt){if(NATIVE&&NATIVE.share){NATIVE.share(txt);return}if(navigator.share)navigator.share({text:txt}).catch(()=>{})}
+const shareBtn=(txt,label)=>canShare()?`<button class="btn" data-act="share" data-text="${esc(txt)}">${label||h('অন্য অ্যাপে পাঠান','Send with another app')}</button>`:'';
+const luhn=n=>{let t=0;for(let i=0;i<n.length;i++){let d=+n[n.length-1-i];if(i%2){d*=2;if(d>9)d-=9}t+=d}return t%10===0};
+const bdPhone=v=>{let n=digits(v);if(n.startsWith('880'))n=n.slice(2);return /^01[3-9]\d{8}$/.test(n)};
+function checkField(el){const k=el.dataset.check;if(!k)return;const m=document.getElementById('m_'+el.dataset.p);if(!m)return;const v=el.value.trim(),n=digits(v);let cls='warn',t='';
+  if(!v){m.hidden=true;return}
+  if(k==='imei'){if(n.length!==15)t=h(`IMEI ১৫ অঙ্কের হয়। এখানে ${bnNum(n.length)}টি অঙ্ক আছে।`,`An IMEI has 15 digits. This has ${n.length}.`);else if(!luhn(n))t=h('নম্বরটা ঠিক মনে হচ্ছে না — কোনো একটা অঙ্ক ভুল হতে পারে। *#06# থেকে আবার মিলিয়ে দেখুন।','This number doesn\'t look right — one digit may be wrong. Check it again with *#06#.');else{cls='ok';t=h('✓ নম্বরটা ঠিক আছে','✓ This number looks right')}}
+  if(k==='phone'){if(bdPhone(v)){cls='ok';t='✓'}else t=h('মোবাইল নম্বর ১১ অঙ্কের, ০১ দিয়ে শুরু। আবার দেখুন।','A mobile number has 11 digits and starts with 01. Please check.')}
+  m.className=cls;m.textContent=t;m.hidden=false}
+function confirmTap(b){if(b.dataset.armed)return true;b.dataset.armed=1;const o=b.innerHTML;b.innerHTML=h('নিশ্চিত? আবার চাপুন','Sure? Tap again');setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.innerHTML=o}},4000);return false}
+async function copyText(txt){if(NATIVE&&NATIVE.copy){try{NATIVE.copy(txt);toast(h('কপি হয়েছে','Copied'));return}catch(e){}}try{await navigator.clipboard.writeText(txt);toast(h('কপি হয়েছে','Copied'));return}catch(e){}
+  const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(h('কপি হয়েছে','Copied'))}catch(e){}ta.remove()}
+const wa=txt=>'https://wa.me/?text='+encodeURIComponent(txt);
+const srcList=keys=>keys.map(k=>{const s=SRC[k];return `<a href="${s.u}" target="_blank" rel="noopener">${esc(s.t)}</a> (${h('যাচাই','checked')} ${bnNum(s.d)})`}).join('<br>');
+
+/* ===================== encryption ===================== */
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=u=>{let s='';u.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unb64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s);return Uint8Array.from(b,c=>c.charCodeAt(0))};
+async function keyFrom(pin,salt){const base=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function lock(obj,pin){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await keyFrom(pin,salt),enc.encode(JSON.stringify(obj))));
+  const all=new Uint8Array(28+ct.length);all.set(salt);all.set(iv,16);all.set(ct,28);return 'PK2.'+b64(all)}
+async function unlock(code,pin){const m=String(code).match(/PK2\.([A-Za-z0-9_-]+)/);if(!m)throw new Error('nocode');
+  const all=unb64(m[1]);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:all.slice(16,28)},await keyFrom(pin,all.slice(0,16)),all.slice(28));return JSON.parse(dec.decode(pt))}
+
+/* ===================== state ===================== */
+const blank=()=>({phone:{model:'',imei1:'',imei2:'',os:''},sim:{num:'',op:''},
+  mfs:{bkash:false,nagad:false,rocket:false},bank:{name:'',hotline:''},
+  me:{name:'',email:'',family:''}});
+const fill=(o,b)=>{for(const k in b){if(o[k]===undefined||o[k]===null)o[k]=b[k];else if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k]))fill(o[k],b[k])}return o};
+let D=null, PIN=null;
+let savedCode=store.get('vault',null);
+let E=store.get('emg',null);
+let view='home', showPaste=false, big=store.get('big',false);
+
+/* ===================== small parts ===================== */
+function get(path){return path.split('.').reduce((o,k)=>o==null?o:o[k],D)}
+function set(path,v){const ks=path.split('.');let o=D;ks.slice(0,-1).forEach(k=>o=o[k]);o[ks[ks.length-1]]=v}
+const bar=(back,label,act)=>`<div class="bar"><div class="in"><button class="btn red" data-act="${act}">${label}</button><button class="linkrow" data-go="${back}">${h('পেছনে যান','Go back')}</button></div></div>`;
+const inp=(path,label,o={})=>`<label for="i_${path}">${label}</label><input id="i_${path}" data-p="${path}" type="${o.type||'text'}" value="${esc(get(path))}" ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.num?'inputmode="numeric"':''} ${o.tel?'inputmode="tel"':''} autocomplete="off" ${o.check?`data-check="${o.check}"`:''}>${o.check?`<p class="warn" id="m_${path}" hidden></p>`:''}`;
+const opSel=path=>{const v=get(path);return `<select id="i_${path}" data-p="${path}" aria-label="${h('কোম্পানি','Operator')}"><option value="">${h('কোম্পানি','Operator')}</option>${OPS.map(o=>`<option value="${o.id}" ${o.id===v?'selected':''}>${h(o.bn,o.en)}</option>`).join('')}</select>`};
+const tick=(path,label)=>`<button class="choice" data-tick="${path}" aria-pressed="${!!get(path)}"><span class="box"></span><span>${label}</span></button>`;
+const callRow=(name,num,sub='')=>`<div class="callrow"><div><b>${esc(name)}</b><div class="num">${esc(num)}</div>${sub?`<div class="small">${sub}</div>`:''}</div>${digits(num).length>=3?`<a class="btn red inline" href="tel:${esc(digits(num))}">${h('কল করুন','Call')}</a>`:''}</div>`;
+const link=(href,label)=>`<a class="btn" href="${href}" target="_blank" rel="noopener">${label}</a>`;
+const PN=4;
+const ptop=(i,title)=>`${prog(h('ধাপ','Step'),i,PN)}<h2>${title}</h2>`;
+const intl=n=>n?'+880'+digits(n).replace(/^880/,'').replace(/^0/,''):'+8801XXXXXXXXX';
+
+
+const IC={
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+ phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 8v4M12 15.5v.01"/></svg>',
+ list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg>',
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
+ alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17v.01"/></svg>',
+ close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 14h10"/></svg>',
+ wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2M3 9h18"/></svg>',
+ lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 15v2"/></svg>',
+ sim:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><rect x="8.5" y="11" width="7" height="6" rx="1"/></svg>',
+ key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2"/></svg>',
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg>',
+ doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>',
+ house:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>',
+ call:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
+ user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'};
+const ring=(pct,icon,pink)=>{const r=36,c=2*Math.PI*r;return `<span class="ic ${pink?'pink':''}"><svg class="ring" viewBox="0 0 80 80"><circle cx="40" cy="40" r="${r}" fill="none" stroke="#efeaff" stroke-width="4"/><circle cx="40" cy="40" r="${r}" fill="none" stroke="url(#rg)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.max(pct,.02))}"/></svg><span class="core">${IC[icon]}</span></span>`};
+const prog=(label,i,n)=>`<div class="prog"><small>${label}: ${bnNum(i)} / ${bnNum(n)}</small><div class="track"><div class="fill" style="width:${Math.max(4,i/n*100)}%"></div></div></div>`;
+/* ===================== HOME ===================== */
+const V={};
+const ART=`<svg class="art" viewBox="0 0 240 200" aria-hidden="true">
+<rect x="4" y="4" width="52" height="42" rx="14" fill="var(--brandsoft)"/>
+<circle cx="90" cy="25" r="21" fill="var(--sky)"/>
+<path d="M130 50 A46 46 0 0 1 176 4 L176 50 Z" fill="var(--navy)"/>
+<circle cx="210" cy="25" r="21" fill="var(--blue)"/>
+<path d="M8 100 A46 46 0 0 1 54 54 L54 100 Z" fill="var(--blue)"/>
+<circle cx="210" cy="78" r="15" fill="var(--navy)"/>
+<circle cx="30" cy="128" r="20" fill="var(--navy)"/>
+<path d="M190 150 A46 46 0 0 1 236 104 L236 150 Z" fill="var(--brand)"/>
+<path d="M8 196 A46 46 0 0 1 54 150 L54 196 Z" fill="var(--brandsoft)"/>
+<circle cx="90" cy="176" r="15" fill="var(--blue)"/>
+<rect x="124" y="160" width="58" height="34" rx="17" fill="var(--brandsoft)"/>
+<circle cx="212" cy="176" r="15" fill="var(--sky)"/>
+<path d="M120 54 l52 15 v30 c0 27 -23 42 -52 50 c-29 -8 -52 -23 -52 -50 v-30 z" fill="var(--brand)"/>
+<rect x="104" y="76" width="32" height="52" rx="7" fill="none" stroke="#fff" stroke-width="5"/>
+<circle cx="120" cy="117" r="3.5" fill="#fff"/>
+</svg>`;
+const prepAttr=()=>D&&PIN?'data-go="mine"':savedCode?'data-go="unlockPrep"':'data-act="newPrep"';
+V.home=()=>{const n=E&&E.start?STEPS.filter(x=>(E.status||{})[x.id]==='did').length:0;
+  return `<p class="greet">${h('হ্যালো','Hello')}${D&&D.me.name?', '+esc(D.me.name.split(' ')[0]):''},</p>
+  <h1>${h('ফোন হারিয়েছে?','Lost your phone?')}</h1>
+  <p class="mute">${h('ভয় নেই। কী করতে হবে, একটা একটা করে বলে দেব।','Don\'t worry. We\'ll tell you what to do, one step at a time.')}</p>
+  <div class="sechead"><b>${h('কী করতে চান?','What do you want to do?')}</b></div>
+  <div class="grid">
+    <button class="gcard" data-go="${E&&E.start?'list':'e0'}">${ring(E&&E.start?n/STEPS.length:.75,'phone')}<b>${E&&E.start?h('কাজ চালিয়ে যান','Continue steps'):h('ফোন হারিয়েছে','My phone is lost')}</b><span class="small">${E&&E.start?h(`${bnNum(n)}/${bnNum(STEPS.length)} হয়েছে`,`${n}/${STEPS.length} done`):h('এখনই শুরু করুন','Start now')}</span></button>
+    <button class="gcard" ${prepAttr()}>${ring(savedCode?1:0,'shield',1)}<b>${savedCode?h('আমার তথ্য','My details'):h('আগে থেকে তৈরি থাকুন','Get ready in advance')}</b><span class="small">${savedCode?h('✓ তৈরি · দেখুন বা বদলান','✓ Ready · view or edit'):h('০% তৈরি · ২ মিনিট','0% ready · 2 min')}</span></button>
+    <button class="gcard" data-go="nums">${ring(.6,'call',1)}<b>${h('জরুরি নম্বর','Emergency numbers')}</b><span class="small">${h('এক চাপে কল','Call with one tap')}</span></button>
+    <button class="gcard" data-go="howto">${ring(.6,'list')}<b>${h('কী কী করতে হয়','What the steps are')}</b><span class="small">${h('৭টি সহজ ধাপ','7 easy steps')}</span></button>
+  </div>
+  <div class="textsize"><span>${h('লেখার আকার','Text size')}</span><div class="seg" role="group" aria-label="${h('লেখার আকার','Text size')}"><button data-act="size" data-v="0" aria-pressed="${!big}" aria-label="${h('সাধারণ','Normal')}">${h('অ','A')}</button><button data-act="size" data-v="1" aria-pressed="${big}" aria-label="${h('বড়','Large')}">${h('অ','A')}</button></div></div>
+  <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#7b5cff"/><stop offset="1" stop-color="#d98bf7"/></linearGradient></defs></svg>
+  <nav class="tabbar" aria-label="${h('মেনু','Menu')}">
+    <button class="tab on" data-go="home">${IC.house}<span>${h('হোম','Home')}</span></button>
+    <button class="tab" data-go="${E&&E.start?'list':'howto'}">${IC.list}<span>${h('কাজ','Steps')}</span></button>
+    <button class="tab" ${prepAttr()}>${IC.shield}<span>${savedCode?h('আমার তথ্য','My details'):h('তৈরি থাকুন','Get ready')}</span></button>
+    <button class="tab" data-go="sources">${IC.book}<span>${h('উৎস','Sources')}</span></button>
+  </nav>`};
+V.howto=()=>`<h2>${h('ফোন হারালে ৭টি কাজ','7 things to do if your phone is lost')}</h2><p class="mute">${h('এই ক্রমেই করতে হয়। “ফোন হারিয়েছে” চাপলে অ্যাপ একটা একটা করে করিয়ে নেবে।','Do them in this order. Tap “My phone is lost” and the app guides you one by one.')}</p>
+  <div class="tl">${STEPS.map((s,i)=>`<div class="tltime">${h(...s.time)}</div><div class="tlcard"><b>${bnNum(i+1)}. ${h(...s.title)}</b></div>`).join('')}</div>
+  <button class="btn red" data-go="e0">${h('এখনই শুরু করুন','Start now')}</button>`;
+/* ===================== PREPARE (4 short screens) ===================== */
+V.p1=()=>`${ptop(1,h('আপনার ফোন','Your phone'))}
+  <label>${h('কোন ফোন?','Which phone?')}</label>
+  <div class="choices two">${[['android',h('অ্যান্ড্রয়েড','Android')],['iphone',h('আইফোন','iPhone')]].map(([v,l])=>`<button class="choice" data-os="${v}" aria-pressed="${D.phone.os===v}"><span class="box"></span>${l}</button>`).join('')}</div>
+  <div class="say">${h('ফোনে ডায়াল করুন <b>*#06#</b> — স্ক্রিনে IMEI নম্বর আসবে। নিচে লিখুন।','Dial <b>*#06#</b> on your phone — the IMEI number appears. Write it below.')}</div>
+  ${inp('phone.imei1',h('IMEI নম্বর (ফোনের পরিচয় নম্বর)','IMEI number (your phone\'s ID number)'),{num:1,ph:h('১৫ অঙ্কের নম্বর','15-digit number'),check:'imei'})}
+  ${inp('phone.model',h('ফোনের নাম (যেমন Samsung A15)','Phone name (e.g. Samsung A15)'))}
+  <details ${D.phone.imei2?'open':''}><summary>${h('দুইটা IMEI দেখাচ্ছে?','Shows two IMEIs?')}</summary>${inp('phone.imei2',h('IMEI নম্বর ২','IMEI number 2'),{num:1,check:'imei'})}</details>
+  ${bar('home',h('পরের ধাপ','Next'),'p1')}`;
+
+V.p2=()=>`${ptop(2,h('সিম ও টাকা','SIM and money'))}
+  <label for="i_sim.num">${h('আপনার মোবাইল নম্বর','Your mobile number')}</label>
+  <div class="row2"><input id="i_sim.num" data-p="sim.num" data-check="phone" inputmode="tel" value="${esc(D.sim.num)}" placeholder="01XXXXXXXXX">${opSel('sim.op')}</div><p class="warn" id="m_sim.num" hidden></p>
+  <label>${h('কোনগুলো ব্যবহার করেন? ছুঁয়ে বাছুন','Which do you use? Tap to choose')}</label>
+  <div class="choices">${MFS.map(m=>tick(`mfs.${m.id}`,h(m.bn,m.en))).join('')}</div>
+  <div class="card">
+    <b>${h('ব্যাংক কার্ড থাকলে','If you have a bank card')}</b>
+    ${inp('bank.name',h('ব্যাংকের নাম','Bank name'))}
+    ${inp('bank.hotline',h('কার্ডের পেছনে লেখা ফোন নম্বর','Phone number on the back of the card'),{tel:1})}
+  </div>
+  <p class="small">${h('পিন, পাসওয়ার্ড বা কার্ড নম্বর কখনো লিখবেন না।','Never write a PIN, password or card number.')}</p>
+  ${bar('p1',h('পরের ধাপ','Next'),'p2')}`;
+
+V.p3=()=>`${ptop(3,h('আপনার তথ্য','About you'))}
+  ${inp('me.name',h('আপনার নাম','Your name'))}
+  ${inp('me.email',D.phone.os==='iphone'?h('অ্যাপল আইডি (ইমেইল)','Apple ID (email)'):h('ফোনের জিমেইল','Gmail on the phone'),{type:'email',ph:'name@gmail.com'})}
+  <p class="hint">${h('এটা দিয়েই অন্য ফোন থেকে আপনার ফোন লক করা যায়।','This lets you lock your phone from another phone.')}</p>
+  ${inp('me.family',h('পরিবারের একজনের নম্বর','A family member\'s number'),{tel:1,ph:'01XXXXXXXXX',check:'phone'})}
+  ${bar('p2',h('পরের ধাপ','Next'),'p3')}`;
+
+V.p4=()=>`${ptop(4,PIN?h('সেভ করুন','Save'):h('একটা গোপন পিন দিন','Choose a secret PIN'))}
+  ${PIN?`<p>${h('আগের পিন দিয়েই সেভ হবে।','It will be saved with your existing PIN.')}</p>`:`
+  <p>${h('এই পিন ছাড়া কেউ আপনার তথ্য দেখতে পারবে না।','Nobody can see your details without this PIN.')}</p>
+  <div class="say">${h('<b>বিকাশ বা ব্যাংকের পিন দেবেন না।</b> নতুন ৬ অঙ্কের পিন দিন, যা মনে থাকবে।','<b>Don\'t use your bKash or bank PIN.</b> Choose a new 6-digit PIN you will remember.')}</div>
+  <label for="pin1">${h('পিন (৬ অঙ্ক)','PIN (6 digits)')}</label><input id="pin1" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password">
+  <label for="pin2">${h('আবার একই পিন','Same PIN again')}</label><input id="pin2" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password"><button class="showpin" data-act="showpin">${h('পিন দেখান','Show PIN')}</button>
+  <p class="warn" id="pinWarn" hidden></p>`}
+  ${bar('p3',h('সেভ করুন','Save'),'save')}`;
+
+const backupMsg=()=>h('ফোন কবচ — আমার ফোনের তথ্য (পিন ছাড়া খোলা যাবে না)। ফোন হারালে লাগবে, মুছবেন না।\nকীভাবে খুলবেন: ফোন কবচ খুলে “ফোন হারিয়েছে” → “হ্যাঁ, আমার কাছে আছে” চাপুন, তারপর এই পুরো লেখাটা পেস্ট করুন।','Phone Kobach — my phone details (locked with my PIN). Keep this in case my phone is lost.\nHow to open: in Phone Kobach tap “My phone is lost” → “Yes, I have it”, then paste this whole message.')+'\n\n'+savedCode;
+V.p5=()=>`<div class="ok-box" style="font-size:19px">✓ ${h('সেভ হয়েছে','Saved')}</div>
+  <h2>${h('শেষ কাজ: একটা কপি পাঠিয়ে রাখুন','Last thing: send yourself a copy')}</h2>
+  <p>${h('ফোন হারালে এই ফোনের তথ্যও যাবে। তাই কপিটা পরিবারের কাউকে বা নিজের ইমেইলে পাঠান।','If the phone is lost, this copy goes too. So send it to family or your own email.')}</p>
+  <a class="btn red" href="${wa(backupMsg())}" target="_blank" rel="noopener">${h('হোয়াটসঅ্যাপে পাঠান','Send on WhatsApp')}</a>
+  ${shareBtn(backupMsg())}
+  <a class="btn" href="mailto:${esc(D.me.email||'')}?subject=${encodeURIComponent('Phone Kobach')}&body=${encodeURIComponent(backupMsg())}">${h('নিজের ইমেইলে পাঠান','Email it to myself')}</a>
+  <button class="btn plain" data-act="copy" data-text="${esc(backupMsg())}">${h('কপি করুন','Copy')}</button>
+  <div class="card"><b>${h('আরেকটা কাজ, এখনই','One more thing, now')}</b><p style="margin:6px 0 0">${D.phone.os==='iphone'?h('ফোনের Settings → আপনার নাম → Find My → <b>Find My iPhone</b> চালু করুন।','In Settings → your name → Find My → turn on <b>Find My iPhone</b>.'):h('ফোনের Settings → Security → <b>Find Hub</b> (Find My Device) চালু করুন।','In Settings → Security → turn on <b>Find Hub</b> (Find My Device).')} ${h('এটা চালু না থাকলে হারানো ফোন লক করা যায় না।','Without it, a lost phone can\'t be locked.')}</p></div>
+  <button class="btn plain" data-go="mine">${h('শেষ','Done')}</button>`;
+
+V.unlockPrep=()=>`<div class="panel"><h2>${h('আপনার পিন দিন','Enter your PIN')}</h2></div>
+  <input id="upin" type="password" inputmode="numeric" autocomplete="current-password" aria-label="PIN" placeholder="••••••"><button class="showpin" data-act="showpin">${h('পিন দেখান','Show PIN')}</button>
+  <p class="warn" id="uwarn" hidden>${h('পিন মেলেনি। আবার চেষ্টা করুন।','Wrong PIN. Try again.')}</p>
+  <details><summary>${h('পিন মনে নেই?','Forgot the PIN?')}</summary><p class="mute">${h('পিন ছাড়া খোলা যায় না। নতুন করে শুরু করতে পারেন।','It can\'t be opened without the PIN. You can start again.')}</p><button class="btn plain" data-act="wipe">${h('মুছে নতুন করে শুরু','Delete and start again')}</button></details>
+  ${bar('home',h('খুলুন','Open'),'unlockPrep')}`;
+
+const fmtDate=t=>{const d=new Date(t);if(isNaN(d))return '';const p=x=>String(x).padStart(2,'0');return bnNum(p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear())};
+const row=(label,val,copy)=>`<div class="info"><div><small>${label}</small><b>${val?esc(val):`<span class="empty">${h('দেওয়া নেই','Not added')}</span>`}</b></div>${copy&&val?`<button class="btn inline" data-act="copy" data-text="${esc(val)}">${h('কপি','Copy')}</button>`:''}</div>`;
+V.mine=()=>{const d=D,at=store.get('vaultAt',0);const ms=MFS.filter(m=>d.mfs[m.id]).map(m=>h(m.bn,m.en)).join(', ');
+  return `<h2>${h('আমার তথ্য','My details')}</h2>
+  <p class="mute">${h('এই ফোনেই, আপনার পিন দিয়ে তালাবদ্ধ।','Kept on this phone, locked with your PIN.')}${at?' '+h('শেষ বদল','Last changed')+': '+fmtDate(at):''}</p>
+  ${d.phone.imei1?'':`<div class="tip danger">${h('<b>IMEI দেওয়া নেই।</b> জিডি করতে আর ফোন খুঁজতে এটাই সবচেয়ে জরুরি। <b>*#06#</b> ডায়াল করে নম্বরটা দিন।','<b>No IMEI added.</b> It\'s the most important detail for a GD and for tracing the phone. Dial <b>*#06#</b> and add it.')}</div>`}
+  <div class="card">
+   ${row(h('ফোন','Phone'),[d.phone.model,d.phone.os==='iphone'?h('আইফোন','iPhone'):d.phone.os==='android'?h('অ্যান্ড্রয়েড','Android'):''].filter(Boolean).join(' · '))}
+   ${row('IMEI '+bnNum(1),d.phone.imei1,1)}
+   ${d.phone.imei2?row('IMEI '+bnNum(2),d.phone.imei2,1):''}
+   ${row(h('মোবাইল নম্বর','Mobile number'),[d.sim.num,opName(d.sim.op)].filter(Boolean).join(' · '))}
+   ${row(h('টাকার অ্যাকাউন্ট','Money accounts'),ms)}
+   ${d.bank.name||d.bank.hotline?row(h('ব্যাংক','Bank'),[d.bank.name,d.bank.hotline].filter(Boolean).join(' · ')):''}
+   ${row(d.phone.os==='iphone'?h('অ্যাপল আইডি','Apple ID'):h('জিমেইল','Gmail'),d.me.email)}
+   ${row(h('পরিবারের নম্বর','Family number'),d.me.family)}
+  </div>
+  <button class="btn red" data-go="p1">${h('তথ্য বদলান','Edit details')}</button>
+  <button class="btn" data-go="p5">${h('কপিটা আবার পাঠান','Send the copy again')}</button>
+  <p class="small">${h('তথ্য বদলালে নতুন কপি পাঠাতে ভুলবেন না।','If you change anything, send a new copy.')}</p>
+  <button class="linkrow" data-act="lockNow">${h('তালা দিয়ে বন্ধ করুন','Lock and close')}</button>`};
+V.nums=()=>{const d=D;return `<h2>${h('জরুরি নম্বর','Emergency numbers')}</h2>
+  <p class="mute">${h('সব এক জায়গায়। “কল করুন” চাপলেই ফোনে নম্বরটা উঠবে।','All in one place. Tap “Call” and the number is dialled.')}</p>
+  <div class="part"><div class="lbl">${h('বিপদে থাকলে','If you are in danger')}</div>${callRow(h('জাতীয় জরুরি সেবা — পুলিশ, অ্যাম্বুলেন্স, ফায়ার','National emergency — police, ambulance, fire'),'999')}</div>
+  <div class="part"><div class="lbl">${h('টাকার অ্যাকাউন্ট বন্ধ করতে','To lock money accounts')}</div>${MFS.map(m=>callRow(h(m.bn,m.en),m.num)).join('')}${d&&(d.bank.name||d.bank.hotline)?callRow(d.bank.name||h('ব্যাংক','Bank'),d.bank.hotline||h('কার্ডের পেছনে দেখুন','see back of card')):`<p class="small" style="margin:10px 0 0">${h('ব্যাংক কার্ড থাকলে কার্ডের পেছনের নম্বরে কল করুন।','For a bank card, call the number on its back.')}</p>`}</div>
+  <div class="part"><div class="lbl">${h('সিম বন্ধ করতে','To block the SIM')}</div>${callRow(h('সিম কোম্পানির কাস্টমার কেয়ার','SIM company customer care'),'121',h('একই কোম্পানির অন্য সিম থেকে','from another SIM of the same company'))}${callRow(h('বিটিআরসি হেল্পডেস্ক','BTRC helpdesk'),'100',h('সরকারি তথ্য ও অভিযোগ','government information and complaints'))}</div>
+  ${d&&d.me.family?`<div class="part"><div class="lbl">${h('পরিবার','Family')}</div>${callRow(h('পরিবারের নম্বর','Family number'),d.me.family)}</div>`:''}
+  ${d?'':`<p class="small">${h('“আমার তথ্য” খোলা থাকলে আপনার ব্যাংক ও পরিবারের নম্বরও এখানে দেখাবে।','When “My details” is open, your bank and family numbers show here too.')}</p>`}
+  <details class="why"><summary>${h('নম্বরগুলো কোথা থেকে?','Where are these numbers from?')}</summary><p class="small">${srcList(['e999','bkash','nagad','dbbl','op121'])}</p></details>`};
+
+/* ===================== EMERGENCY: 7 steps ===================== */
+const nameOr=d=>d&&d.me.name;
+const STEPS=[
+ {id:'money', ic:'wallet', within:['৫ মিনিটের মধ্যে','within 5 minutes'], time:['৫ মিনিট','5 min'], now:true,
+  title:['টাকার অ্যাকাউন্ট বন্ধ করুন','Lock your money accounts'],
+  do:['অন্য কারও ফোন থেকে কল করুন। বলুন: <b>“আমার ফোন হারিয়েছে, অ্যাকাউন্ট বন্ধ করুন।”</b>','Call from someone else\'s phone. Say: <b>“My phone is lost, please lock my account.”</b>'],
+  act:d=>{const on=MFS.filter(m=>d&&d.mfs[m.id]);const list=on.length?on:MFS;
+    return list.map(m=>callRow(h(m.bn,m.en),m.num)).join('')+(d&&(d.bank.name||d.bank.hotline)?callRow(d.bank.name||h('ব্যাংক','Bank'),d.bank.hotline||h('কার্ডের পেছনে দেখুন','see back of card')):`<p class="small">${h('ব্যাংক কার্ড থাকলে কার্ডের পেছনের নম্বরেও কল করুন।','If you have a bank card, also call the number on its back.')}</p>`)},
+  keep:d=>[[h('আপনার মোবাইল নম্বর','Your mobile number'),d&&d.sim.num],[h('আপনার নাম','Your name'),nameOr(d)]],
+  why:['চোর কয়েক মিনিটেই টাকা তুলে নিতে পারে। বিকাশ নিজেই বলে, ফোন হারালে সঙ্গে সঙ্গে হেল্পলাইনে জানাতে।','A thief can take your money in minutes. bKash itself says to call its helpline immediately if your phone is lost.'],
+  src:['bkash','nagad','dbbl','fraud','e999']},
+ {id:'lock', ic:'lock', within:['১৫ মিনিটের মধ্যে','within 15 minutes'], time:['১৫ মিনিট','15 min'], now:true,
+  title:['ফোন লক করুন','Lock the phone'],
+  do:['অন্য ফোনে নিচের বোতাম চাপুন। আপনার জিমেইল দিয়ে ঢুকে <b>“Mark as lost”</b> লেখা বোতাম চাপুন।','Tap the button below on another phone. Sign in with your Gmail and press the <b>“Mark as lost”</b> button.'],
+  act:d=>{const ios=d&&d.phone.os==='iphone',and=d&&d.phone.os==='android';
+    return (ios?'':link('https://www.google.com/android/find',h('অ্যান্ড্রয়েড ফোন লক করুন','Lock Android phone')))+(and?'':link('https://www.icloud.com/find',h('আইফোন লক করুন','Lock iPhone')))+`<div class="say">${h('<b>“Erase” বোতাম এখন চাপবেন না।</b> চাপলে ফোন আর খুঁজে পাওয়া যাবে না।','<b>Don\'t press “Erase” now.</b> After erasing, the phone can\'t be found.')}</div>`},
+  keep:d=>[[h('ফোনের ইমেইল','The phone\'s email'),d&&d.me.email],[h('সেই ইমেইলের পাসওয়ার্ড','That email\'s password'),'']],
+  why:['লক করলে চোর ফোনের ভেতরে ঢুকতে পারবে না। আগে থেকে Find Hub বা Find My চালু থাকলে তবেই কাজ করে।','Locking keeps the thief out of the phone. It works only if Find Hub or Find My was on before.'],
+  src:['gFind','aStolen']},
+ {id:'sim', ic:'sim', within:['১৫ মিনিটের মধ্যে','within 15 minutes'], time:['১৫ মিনিট','15 min'], now:true,
+  title:['সিম বন্ধ করুন','Block the SIM'],
+  do:['একই কোম্পানির অন্য একটা সিম থেকে <b>১২১</b>-এ কল করুন। বলুন সিম বন্ধ করতে।','From another SIM of the same company, call <b>121</b>. Ask them to block your SIM.'],
+  act:d=>callRow(d&&d.sim.num?d.sim.num+(d.sim.op?' · '+opName(d.sim.op):''):h('সিম কোম্পানির কাস্টমার কেয়ার','SIM company customer care'),'121',h('একই কোম্পানির সিম থেকে','from a SIM of the same company'))+`<p class="small">${h('সেটা না পারলে কাছের কাস্টমার কেয়ার সেন্টারে যান।','If you can\'t, go to the nearest customer care centre.')}</p>`,
+  keep:d=>[[h('হারানো সিমের নম্বর','The lost SIM number'),d&&d.sim.num],[h('জাতীয় পরিচয়পত্র','NID card'),'']],
+  why:['সিম চালু থাকলে চোর আপনার নম্বরে আসা গোপন কোড দিয়ে বিকাশ বা ফেসবুক খুলে ফেলতে পারে।','While the SIM works, a thief can use secret codes sent to your number to open bKash or Facebook.'],
+  src:['op121']},
+ {id:'pass', ic:'key', within:['১ ঘণ্টার মধ্যে','within 1 hour'], time:['১ ঘণ্টা','1 hour'],
+  title:['পাসওয়ার্ড বদলান','Change passwords'],
+  do:['আগে <b>জিমেইল</b> (বা অ্যাপল আইডি), তারপর <b>ফেসবুক</b>। শেষে <b>হোয়াটসঅ্যাপে</b> একটা ইমেইল পাঠান।','First <b>Gmail</b> (or Apple ID), then <b>Facebook</b>. Finally send one email to <b>WhatsApp</b>.'],
+  act:d=>{const ios=d&&d.phone.os==='iphone',and=d&&d.phone.os==='android';const body='Lost/Stolen: Please deactivate my account\n'+intl(d&&d.sim.num);
+    return (ios?'':link('https://myaccount.google.com/device-activity',h('১. জিমেইল থেকে হারানো ফোনটা বের করে দিন','1. Remove the lost phone from Gmail'))+link('https://myaccount.google.com/signinoptions/password',h('২. জিমেইলের পাসওয়ার্ড বদলান','2. Change Gmail password')))
+     +(and?'':link('https://account.apple.com',h('অ্যাপল আইডির পাসওয়ার্ড বদলান','Change Apple ID password')))
+     +link('https://www.facebook.com',h('৩. ফেসবুকের পাসওয়ার্ড বদলান','3. Change Facebook password'))
+     +`<a class="btn" href="mailto:support@whatsapp.com?subject=${encodeURIComponent('Lost/Stolen: Please deactivate my account')}&body=${encodeURIComponent(body)}">${h('৪. হোয়াটসঅ্যাপে ইমেইল পাঠান','4. Email WhatsApp')}</a>
+     <p class="small">${h('ইমেইল না খুললে: support@whatsapp.com-এ নিচের লেখাটা পাঠান।','If email doesn\'t open: send this to support@whatsapp.com.')}</p><pre class="out">${esc(body)}</pre><button class="btn plain" data-act="copy" data-text="${esc(body)}">${h('লেখাটা কপি করুন','Copy the text')}</button>`},
+  keep:d=>[[h('ইমেইল ও পুরনো পাসওয়ার্ড','Email and old password'),d&&d.me.email]],
+  why:['জিমেইল দিয়ে বাকি প্রায় সব অ্যাকাউন্ট খোলা যায়। হোয়াটসঅ্যাপ বন্ধ হলে চোর আপনার নামে মেসেজ দিতে পারবে না। নতুন সিমে হোয়াটসঅ্যাপ আবার চালু করলেই ঠিক হয়ে যাবে। ৩০ দিনের মধ্যে চালু না করলে অ্যাকাউন্ট মুছে যেতে পারে।','Gmail can open almost every other account. With WhatsApp switched off, the thief can\'t message as you. It comes back when you set it up on your new SIM; if not done within 30 days the account may be deleted.'],
+  src:['gDev','aStolen','wa']},
+ {id:'warn', ic:'chat', within:['১ ঘণ্টার মধ্যে','within 1 hour'], time:['১ ঘণ্টা','1 hour'],
+  title:['সবাইকে জানান','Tell everyone'],
+  do:['এই মেসেজটা হোয়াটসঅ্যাপে আর ফেসবুকে দিন।','Post this message on WhatsApp and Facebook.'],
+  act:d=>{const m=warnMsg(d);return `<pre class="out">${esc(m)}</pre><a class="btn red" href="${wa(m)}" target="_blank" rel="noopener">${h('হোয়াটসঅ্যাপে পাঠান','Send on WhatsApp')}</a>${shareBtn(m)}<button class="btn plain" data-act="copy" data-text="${esc(m)}">${h('কপি করুন','Copy')}</button>`+(d&&d.me.family?callRow(h('পরিবার','Family'),d.me.family):'')},
+  keep:()=>[], why:['চোর আপনার নামে বন্ধুদের কাছে টাকা চাইতে পারে।','A thief may ask your friends for money in your name.'], src:[]},
+ {id:'gd', ic:'doc', within:['আজকের মধ্যে','today'], time:['আজ','Today'],
+  title:['থানায় জিডি করুন','File a police report (GD)'],
+  do:['নিচের ঘরগুলো পূরণ করুন। জিডির লেখা নিজেই তৈরি হবে। তারপর অনলাইনে দিন, বা থানায় দেখান।','Fill in the boxes. The GD text writes itself. Then file it online, or show it at the police station.'],
+  act:()=>gdForm(),
+  keep:d=>[['IMEI',d&&d.phone.imei1],[h('অনলাইনে দিতে: জাতীয় পরিচয়পত্র, চালু মোবাইল নম্বর, নিজের ছবি','To file online: NID, a working mobile number, your photo'),'']],
+  why:['জিডিতে IMEI থাকলে পুলিশ ফোন খুঁজতে পারে। নতুন সিম তুলতেও জিডির কপি কাজে লাগে। IMEI জানা না থাকলে android.com/find-এ ফোনটা বাছলে দেখায়, বা ফোনের বাক্সে থাকে।','With the IMEI in the GD, police can trace the phone. A GD copy also helps when getting a new SIM. If you don\'t know the IMEI, android.com/find shows it, or check the phone box.'],
+  src:['gd','gdImei','gFind']},
+ {id:'newsim', ic:'sim', within:['১–৩ দিনের মধ্যে','within 1–3 days'], time:['১–৩ দিন','1–3 days'],
+  title:['নতুন সিম তুলুন','Get a new SIM'],
+  do:['জাতীয় পরিচয়পত্র নিয়ে <b>নিজে</b> আপনার সিম কোম্পানির কাস্টমার কেয়ার সেন্টারে যান। একই নম্বরের নতুন সিম নিন।','Take your NID and go <b>in person</b> to your SIM company\'s customer care centre. Get a new SIM with the same number.'],
+  act:()=>`<div class="say">${h('নতুন সিম পেলে বিকাশ, নগদ আর হোয়াটসঅ্যাপ আবার চালু করুন। বিকাশে ঢুকতে না পারলে: ছবি, জাতীয় পরিচয়পত্র (মূল ও ফটোকপি) আর চালু সিমসহ একটা ফোন নিয়ে বিকাশ কাস্টমার কেয়ারে যান।','With the new SIM, set up bKash, Nagad and WhatsApp again. If you can\'t get into bKash: take a photo, your NID (original and copy) and a phone with an active SIM to bKash Customer Care.')}</div>`,
+  keep:()=>[[h('জাতীয় পরিচয়পত্র (মূল ও ফটোকপি)','NID (original and photocopy)'),''],[h('আঙুলের ছাপ দিতে হবে','Your fingerprints will be checked'),''],[h('জিডির কপি','GD copy'),'']],
+  why:['নম্বর ফেরত না পেলে অনেক অ্যাকাউন্টে আর ঢুকতে পারবেন না। নতুন সিম শুধু কোম্পানির নিজের সেন্টারেই দেয়।','Without your number, you can\'t get into many accounts. New SIMs are given only at the company\'s own centres.'],
+  src:['simRep','simBio','simGD','bkashTr']}
+];
+function warnMsg(d){const n=d&&d.sim.num;const sn=E&&E.type==='snatched';
+  return h(`সবাইকে জানাচ্ছি: আমার ফোন${n?' ('+n+')':''} ${sn?'ছিনতাই হয়েছে':'হারিয়ে গেছে'}। এই নম্বর থেকে কেউ টাকা, কোড বা লিংক চাইলে দেবেন না।${nameOr(d)?' — '+d.me.name:''}`,
+   `Heads up: my phone${n?' ('+n+')':''} was ${sn?'snatched':'lost'}. If anyone asks you for money, codes or links from this number, don't send anything.${nameOr(d)?' — '+d.me.name:''}`)}
+
+function gdText(){const d=D,g=E.gd||{},bl='__________',sn=E.type==='snatched';let date=bl,time=bl;
+  if(g.when){const t=new Date(g.when);if(!isNaN(t)){const p=x=>String(x).padStart(2,'0');date=bnNum(p(t.getDate())+'/'+p(t.getMonth()+1)+'/'+t.getFullYear());const H=t.getHours(),M=p(t.getMinutes());
+   time=L()?(H<5?'রাত':H<12?'সকাল':H<15?'দুপুর':H<18?'বিকাল':H<20?'সন্ধ্যা':'রাত')+' '+bnNum(((H%12)||12)+':'+M)+' টা':((H%12)||12)+':'+M+(H<12?' am':' pm')}}
+  const name=(d&&d.me.name)||g.name||bl,addr=g.address||bl,ph=d?d.phone:{},sim=(d&&d.sim.num)||bl,imei=ph.imei1||g.imei||bl;
+  if(L())return `বরাবর,
+ভারপ্রাপ্ত কর্মকর্তা,
+${g.thana||bl} থানা।
+
+বিষয়: মোবাইল ফোন ${sn?'ছিনতাই':'হারানো'} প্রসঙ্গে সাধারণ ডায়েরি।
+
+জনাব,
+আমি ${name}, ঠিকানা: ${addr}। ${date} তারিখ আনুমানিক ${time} সময়ে ${g.where||bl} এলাকায় আমার মোবাইল ফোনটি ${sn?'ছিনতাই হয়েছে':'হারিয়ে গেছে। অনেক খুঁজেও পাওয়া যায়নি'}।
+
+ফোনের বিবরণ:
+মডেল: ${ph.model||bl}
+IMEI ১: ${imei}
+IMEI ২: ${ph.imei2||'-'}
+সিম নম্বর: ${sim}
+
+বিষয়টি সাধারণ ডায়েরিভুক্ত করার অনুরোধ করছি।
+
+বিনীত,
+${name}
+মোবাইল: ${g.contact||bl}`;
+  return `To,
+The Officer-in-Charge,
+${g.thana||bl} Police Station.
+
+Subject: General Diary about a ${sn?'snatched':'lost'} mobile phone.
+
+Sir/Madam,
+I, ${name}, of ${addr}, inform you that on ${date} at about ${time}, my mobile phone was ${sn?'snatched':'lost'} at ${g.where||bl}.${sn?'':' I could not find it despite searching.'}
+
+Phone details:
+Model: ${ph.model||bl}
+IMEI 1: ${imei}
+IMEI 2: ${ph.imei2||'-'}
+SIM number: ${sim}
+
+I request you to record this as a General Diary.
+
+Sincerely,
+${name}
+Mobile: ${g.contact||bl}`}
+function gdForm(){const g=E.gd||{};const f=(k,l,ph='',type='text')=>`<label for="g_${k}">${l}</label><input id="g_${k}" data-g="${k}" type="${type}" value="${esc(g[k]||'')}" ${ph?`placeholder="${esc(ph)}"`:''}>`;
+  return `${E.type==='snatched'?`<div class="say">${h('ছিনতাই হলে “ছিনতাই”-ই লিখুন, “হারিয়ে গেছে” নয়।','If it was snatched, say “snatched”, not “lost”.')}</div>`:''}
+  ${D&&D.me.name?'':f('name',h('আপনার নাম','Your name'))}
+  ${f('thana',h('থানার নাম','Police station'),h('যেমন: তেজগাঁও','e.g. Tejgaon'))}
+  ${f('where',h('কোথায় হয়েছে','Where'),h('যেমন: ফার্মগেট','e.g. Farmgate'))}
+  <label for="g_when">${h('কখন হয়েছে','When')}</label><input id="g_when" data-g="when" type="datetime-local" value="${esc(g.when||'')}">
+  ${f('address',h('আপনার ঠিকানা','Your address'))}
+  ${f('contact',h('এখন যে নম্বরে পাওয়া যাবে','A number to reach you now'),'01XXXXXXXXX','tel')}
+  ${D&&D.phone.imei1?'':f('imei','IMEI',h('ফোনের বাক্সে দেখুন','see the phone box'))}
+  <label>${h('জিডির লেখা','GD text')}</label><pre class="out" id="gdOut">${esc(gdText())}</pre>
+  <button class="btn red" data-act="copygd">${h('জিডির লেখা কপি করুন','Copy GD text')}</button>${canShare()?`<button class="btn" data-act="sharegd">${h('জিডির লেখা পাঠান','Send GD text')}</button>`:''}
+  ${link('https://gd.police.gov.bd',h('অনলাইনে জিডি দিন','File GD online'))}
+  <p class="small">${h('অনলাইনে না পারলে থানায় গিয়ে ডিউটি অফিসারকে এই লেখাটা দেখান।','If you can\'t file online, show this text to the duty officer at the police station.')}</p>`}
+
+/* emergency start: 2 tiny screens */
+V.e0=()=>`<h2>${h('কী হয়েছে?','What happened?')}</h2><p class="mute">${h('আশেপাশের কারও ফোন ধার নিন। তারপর নিচে একটা বাছুন।','Borrow a phone from someone nearby. Then choose one below.')}</p>
+  <div class="choices">
+    <button class="choice big" data-type="lost"><span class="ic"><span class="core">${IC.search}</span></span>${h('হারিয়ে গেছে','It was lost')}</button>
+    <button class="choice big" data-type="snatched"><span class="ic pink"><span class="core">${IC.alert}</span></span>${h('ছিনতাই বা চুরি হয়েছে','It was snatched or stolen')}</button>
+  </div>
+`;
+V.e1=()=>savedCode?`<div class="panel"><h2>${h('আপনার পিন দিন','Enter your PIN')}</h2><p class="sub" style="margin:6px 0 0">${h('আগে রাখা তথ্য খুলবে','This opens your saved details')}</p></div>
+  <input id="epin" type="password" inputmode="numeric" autocomplete="current-password" aria-label="PIN" placeholder="••••••"><button class="showpin" data-act="showpin">${h('পিন দেখান','Show PIN')}</button>
+  <p class="warn" id="ewarn" hidden></p>
+  <button class="btn red" data-act="e1">${h('খুলুন','Open')}</button>
+  <button class="btn plain" data-act="skipData">${h('পিন ছাড়াই শুরু করুন','Start without PIN')}</button>`
+ :`<div class="panel"><h2>${h('আগে থেকে তথ্য রেখেছিলেন?','Did you save your details before?')}</h2></div>
+  ${showPaste?`<label for="ecode">${h('পরিবারকে বা ইমেইলে পাঠানো লেখাটা এখানে পেস্ট করুন','Paste the message you sent to family or email')}</label><textarea id="ecode" placeholder="PK2...."></textarea>
+  <label for="epin">${h('আপনার পিন','Your PIN')}</label><input id="epin" type="password" inputmode="numeric" autocomplete="current-password">
+  <p class="warn" id="ewarn" hidden></p>
+  <button class="btn red" data-act="e1">${h('খুলুন','Open')}</button>`
+  :`<button class="choice big" data-act="showPaste" style="margin-bottom:10px">${h('হ্যাঁ, আমার কাছে আছে','Yes, I have it')}</button>`}
+  <button class="${showPaste?'btn plain':'choice big'}" data-act="skipData">${h('না, এখনই শুরু করুন','No, start now')}</button>`;
+
+/* one step = one screen */
+function stepView(i){const s=STEPS[i],d=D,st=(E.status||{})[s.id];
+  const keep=s.keep(d);
+  return `${prog(h('কাজ হয়েছে','Steps done'),STEPS.filter(x=>(E.status||{})[x.id]==='did').length,STEPS.length)}
+  <div class="hero"><div class="disc">${IC[s.ic]}</div><span class="badge">${bnNum(i+1)}</span></div>
+  <div class="center"><span class="when ${s.now?'now':''}">${s.now?h('এখনই','Now')+' · ':''}${h(...s.within)}</span>
+  <h2>${h(...s.title)}</h2></div>
+  ${st==='did'?`<div class="ok-box">✓ ${h('এটা হয়ে গেছে','Done')}</div>`:''}
+  ${i===0&&E.type==='snatched'?`<div class="tip danger">${h('<b>আগে নিজে নিরাপদ জায়গায় যান।</b> আহত হলে বা বিপদে থাকলে <b>৯৯৯</b>-এ কল করুন — পুলিশ, অ্যাম্বুলেন্স, ফায়ার সার্ভিস।','<b>First get somewhere safe.</b> If you are hurt or in danger, call <b>999</b> — police, ambulance, fire service.')}${callRow(h('জাতীয় জরুরি সেবা','National emergency'),'999')}</div>`:''}
+  ${i===0&&E.type==='lost'?`<div class="tip">${h('<b>হারিয়ে গেলে:</b> অন্য ফোন থেকে একবার নিজের নম্বরে কল করুন। কেউ পেলে ধরতে পারে। না ধরলে নিচের কাজ শুরু করুন।','<b>If it\'s lost:</b> call your own number once from another phone. Someone may answer. If not, start the steps below.')}${d&&d.sim.num?callRow(h('আমার নম্বর','My number'),d.sim.num):''}</div>`:''}
+  <div class="part"><p class="do">${h(...s.do)}</p>${s.act(d)}</div>
+  ${i===0?`<div class="tip">${h('<b>সাবধান:</b> কেউ ফোন করে নিজেকে বিকাশ, ব্যাংক বা পুলিশ বলে <b>পিন বা কোড</b> চাইলে কখনো দেবেন না। এটা প্রতারণা।','<b>Be careful:</b> if someone calls saying they are from bKash, a bank or the police and asks for your <b>PIN or code</b>, never give it. It\'s a scam.')}</div>`:''}
+  ${keep.length?`<div class="part"><div class="lbl">${h('হাতে রাখুন','Keep ready')}</div><ul class="keep">${keep.map(([l,v])=>`<li>${l}${v?` <span class="have">✓ ${esc(v)}</span>`:''}</li>`).join('')}</ul></div>`:''}
+  <details class="why"><summary>${h('কেন জরুরি?','Why does this matter?')}</summary><p>${h(...s.why)}</p>${s.src.length?`<p class="small">${h('সূত্র','Source')}:<br>${srcList(s.src)}</p>`:''}</details>
+  <div class="bar"><div class="in"><button class="btn red" data-act="did" data-i="${i}">${h('হয়ে গেছে','Done')} ✓</button><button class="linkrow" data-act="skip" data-i="${i}">${h('পরে করব','I\'ll do it later')}</button></div></div>`}
+STEPS.forEach((_,i)=>V['s'+i]=()=>stepView(i));
+
+V.list=()=>{const st=E.status||{};const n=STEPS.filter(s=>st[s.id]==='did').length;const all=n===STEPS.length;
+  return `<section class="panel">
+    <h2 class="hello">${all?h('সব কাজ শেষ ✓','All done ✓'):h('আপনার কাজ','Your steps')}</h2>
+    <p class="sub">${h(`${bnNum(STEPS.length)}টির মধ্যে ${bnNum(n)}টি হয়েছে`,`${n} of ${STEPS.length} done`)}</p>
+  </section>
+  <div class="tl">${STEPS.map((s,i)=>{const v=st[s.id];return `<div class="tltime">${h(...s.time)}</div><button class="tlcard ${v==='did'?'done':i===STEPS.findIndex(x=>st[x.id]!=='did')?'next':''}" data-go="s${i}"><b>${bnNum(i+1)}. ${h(...s.title)}</b><span>${v==='did'?h('হয়ে গেছে','Done'):v==='skip'?h('পরে করবেন','For later'):h('বাকি','To do')}</span></button>`}).join('')}</div>
+  ${all?'':`<button class="btn red" data-act="next">${h('বাকি কাজে যান','Continue')}</button>`}
+  <details class="why"><summary>${h('ফোন ব্লক (IMEI) করা যায় কি?','Can I block the phone by IMEI?')}</summary><p>${h('সরকারের NEIR ব্যবস্থায় হারানো ফোন ব্লক করার সুবিধা এখনো চালু হয়নি। চালু হলে BTRC জানাবে। তথ্যের জন্য ১০০-এ কল করুন।','The government NEIR option to block a lost phone is not available yet. BTRC will announce it. For information, call 100.')}</p><p class="small">${h('সূত্র','Source')}:<br>${srcList(['neir'])}</p></details>
+  <button class="btn plain" data-act="copyreport">${h('জিডির লেখা ও তালিকা কপি করুন','Copy GD text and list')}</button>
+  <button class="linkrow" data-act="endEmg">${h('কাজের তালিকা মুছে ফেলুন','Clear this checklist')}</button>`};
+
+V.sources=()=>`<div class="panel"><h2>${h('তথ্যগুলো কোথা থেকে নেওয়া','Where this information comes from')}</h2></div>
+  <p class="mute">${h('প্রতিটা নম্বর ও নিয়মের উৎস, আর কবে দেখা হয়েছে। নিয়ম বদলাতে পারে।','The source of every number and rule, and when it was checked. Rules can change.')}</p>
+  <div class="card"><p class="small" style="margin:0;line-height:1.7">${srcList(Object.keys(SRC))}</p></div>
+  <p class="small">${h('ফোন কবচ কোনো সরকারি বা পুলিশি সেবা নয়। এটা একটা সহায়িকা।','Phone Kobach is not a government or police service. It is a guide.')}</p>
+  <button class="btn plain" data-go="home">${h('ফিরে যান','Back')}</button>`;
+
+/* ===================== render ===================== */
+function render(){document.documentElement.lang=L()?'bn':'en';document.title=h('ফোন কবচ','Phone Kobach');
+  const hb=document.getElementById('home'),ht=document.getElementById('hdrTitle');
+  const lg=document.getElementById('lang');lg.classList.toggle('round',view==='home');app.className=view==='home'?'home':'';
+  if(view==='home'){hb.innerHTML=IC.menu;hb.style.color='var(--brand)';hb.setAttribute('aria-label',h('৭টি কাজ','7 steps'));ht.textContent=''}
+  else{const isStep=/^s\d/.test(view);hb.innerHTML=isStep?IC.list:IC.close;hb.style.color='';hb.setAttribute('aria-label',isStep?h('সব ধাপ','All steps'):h('বন্ধ','Close'));
+   ht.textContent=isStep?h('জরুরি কাজ','Emergency steps'):/^p\d|unlockPrep/.test(view)?h('তৈরি থাকুন','Get ready'):/^e/.test(view)?h('ফোন হারিয়েছে','Phone lost'):view==='list'?h('আপনার কাজ','Your steps'):view==='sources'?h('তথ্যের উৎস','Sources'):view==='howto'?h('৭টি কাজ','7 steps'):view==='mine'?h('আমার তথ্য','My details'):view==='nums'?h('জরুরি নম্বর','Emergency numbers'):''}document.getElementById('lang').textContent=h('EN','বাং');document.getElementById('lang').setAttribute('aria-label',h('Switch to English','বাংলায় দেখুন'));
+  if((/^p\d/.test(view)||view==='mine')&&!D)view=savedCode?'unlockPrep':'home';
+  document.body.classList.toggle('big',big);
+  if((/^s\d/.test(view)||view==='list'||view==='e1')&&!E)view='e0';
+  app.innerHTML=(V[view]||V.home)();window.scrollTo(0,0);
+  const t=app.querySelector('h1,h2');if(t){t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}
+  app.querySelectorAll('[data-check]').forEach(checkField);arm()}
+function go(v){view=v;render()}
+/* Back button (phone back key or browser back) = go up one screen */
+const parentOf=v=>({p1:D&&savedCode?'mine':'home',p2:'p1',p3:'p2',p4:'p3',p5:'mine',e1:'e0',list:'home'})[v]||(/^s\d/.test(v)?'list':'home');
+let armed=false,ignorePop=false;
+function arm(){try{if(view!=='home'&&!armed){history.pushState({pk:1},'');armed=true}else if(view==='home'&&armed){armed=false;ignorePop=true;history.back()}}catch(e){}}
+window.addEventListener('popstate',()=>{if(ignorePop){ignorePop=false;return}armed=false;if(view!=='home')go(parentOf(view))});
+const saveE=()=>store.set('emg',E);
+const nextStep=from=>{const nx=STEPS.findIndex((x,j)=>j>from&&E.status[x.id]!=='did');if(nx>=0)return 's'+nx;const any=STEPS.findIndex(x=>E.status[x.id]!=='did');return any>=0&&any!==from?'s'+any:'list'};
+function startSteps(){E.start=E.start||Date.now();if(!(E.gd&&E.gd.when)){const t=new Date(E.start-new Date().getTimezoneOffset()*60000);E.gd=E.gd||{};E.gd.when=t.toISOString().slice(0,16)}saveE();go(nextStep(-1))}
+async function persist(){savedCode=await lock(D,PIN);store.set('vault',savedCode);store.set('vaultAt',Date.now())}
+
+/* ===================== events ===================== */
+document.getElementById('home').addEventListener('click',()=>go(view==='home'?'howto':/^s\d/.test(view)?'list':'home'));
+document.getElementById('lang').addEventListener('click',()=>{lang=L()?'en':'bn';store.set('lang',lang);render()});
+app.addEventListener('input',e=>{const el=e.target;
+  if(el.dataset.p){set(el.dataset.p,el.value.trim());checkField(el)}
+  if(el.dataset.g){E.gd=E.gd||{};E.gd[el.dataset.g]=el.value;saveE();const o=document.getElementById('gdOut');if(o)o.textContent=gdText()}});
+app.addEventListener('change',e=>{const el=e.target;if(el.tagName==='SELECT'&&el.dataset.p)set(el.dataset.p,el.value)});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){const b=app.querySelector('.bar .btn.red, #app > .btn.red');if(b){e.preventDefault();b.click()}}});
+app.addEventListener('click',async e=>{const b=e.target.closest('button,a');if(!b)return;
+  if(b.dataset.go){e.preventDefault();go(b.dataset.go);return}
+  if(b.dataset.tick){const v=!get(b.dataset.tick);set(b.dataset.tick,v);b.setAttribute('aria-pressed',v);return}
+  if(b.dataset.os){D.phone.os=b.dataset.os;app.querySelectorAll('[data-os]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.os===D.phone.os));return}
+  if(b.dataset.type){E={type:b.dataset.type,status:{},time:{},gd:{}};saveE();if(D)startSteps();else go('e1');return}
+  const a=b.dataset.act;if(!a)return;
+  const fail=(id,msg)=>{const w=document.getElementById(id);w.textContent=msg;w.hidden=false;b.disabled=false};
+  if(a==='newPrep'){D=blank();PIN=null;go('p1')}
+  else if(/^p[1-3]$/.test(a))go('p'+(+a[1]+1));
+  else if(a==='save'){
+    if(!PIN){const p1=document.getElementById('pin1').value,p2=document.getElementById('pin2').value;
+      if(!/^\d{6,12}$/.test(p1))return fail('pinWarn',h('৬টি অঙ্ক দিন (শুধু সংখ্যা)।','Enter 6 digits (numbers only).'));
+      if(p1!==p2)return fail('pinWarn',h('দুটো পিন মেলেনি। আবার লিখুন।','The PINs don\'t match. Try again.'));PIN=p1}
+    b.disabled=true;try{await persist();go('p5')}catch(err){toast(h('এই ব্রাউজারে সেভ করা যাচ্ছে না।','Saving isn\'t available in this browser.'));b.disabled=false}}
+  else if(a==='unlockPrep'){b.disabled=true;const p=document.getElementById('upin').value;
+    try{D=fill(await unlock(savedCode,p),blank());PIN=p;go('mine')}catch(err){document.getElementById('uwarn').hidden=false;b.disabled=false}}
+  else if(a==='wipe'){if(!confirmTap(b))return;store.del('vault');store.del('vaultAt');savedCode=null;D=null;PIN=null;go('home')}
+  else if(a==='copy')copyText(b.dataset.text);
+  else if(a==='share')shareText(b.dataset.text);
+  else if(a==='sharegd')shareText(gdText());
+  else if(a==='size'){big=b.dataset.v==='1';store.set('big',big);render()}
+  else if(a==='lockNow'){D=null;PIN=null;go('home')}
+  else if(a==='showpin'){const show=b.dataset.on!=='1';b.dataset.on=show?'1':'0';app.querySelectorAll('#pin1,#pin2,#upin,#epin').forEach(x=>x.type=show?'text':'password');b.textContent=show?h('পিন লুকান','Hide PIN'):h('পিন দেখান','Show PIN')}
+  else if(a==='showPaste'){showPaste=true;render()}
+  else if(a==='skipData'){startSteps()}
+  else if(a==='e1'){b.disabled=true;const pin=document.getElementById('epin').value;const code=savedCode||(document.getElementById('ecode')||{}).value||'';
+    try{D=fill(await unlock(code,pin),blank());PIN=pin;if(!savedCode){savedCode=code.match(/PK2\.[A-Za-z0-9_-]+/)[0];store.set('vault',savedCode)}startSteps()}
+    catch(err){fail('ewarn',err.message==='nocode'?h('লেখাটা চেনা যায়নি। পুরো মেসেজটা পেস্ট করুন।','Couldn\'t read it. Paste the whole message.'):h('পিন মেলেনি। আবার চেষ্টা করুন।','Wrong PIN. Try again.'))}}
+  else if(a==='did'||a==='skip'){const i=+b.dataset.i,s=STEPS[i];E.status[s.id]=a;if(a==='did')E.time[s.id]=Date.now();saveE();go(a==='did'?nextStep(i):(STEPS[i+1]?'s'+(i+1):'list'))}
+  else if(a==='next')go(nextStep(-1));
+  else if(a==='copygd')copyText(gdText());
+  else if(a==='copyreport')copyText(STEPS.map((s,i)=>(E.status[s.id]==='did'?'✓ ':'○ ')+bnNum(i+1)+'. '+h(...s.title)).join('\n')+'\n\n'+gdText());
+  else if(a==='endEmg'){if(!confirmTap(b))return;E=null;store.del('emg');showPaste=false;go('home')}
+});
+if(E&&E.type&&E.start)view='list';
+render();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

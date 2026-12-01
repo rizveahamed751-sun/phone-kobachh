@@ -1,0 +1,15 @@
+{
+  "name": "phone-kobach",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ফোন কবচ — Bangla-first guide for the first hour after losing a phone. Static site, no build step.",
+  "scripts": {
+    "dev": "npx --yes serve@14 -l 3000 .",
+    "start": "npx --yes serve@14 -l 3000 .",
+    "build": "echo \"Static site: no build step needed\"",
+    "deploy": "npx --yes vercel@latest --prod"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
